@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Campus.ai — All Your Campus Answers, One Click Away</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --indigo:#4F46E5;
+    --indigo-dark:#3730A3;
+    --navy:#1E1B4B;
+    --lavender:#EEF2FF;
+    --bg-page:#F3F4F8;
+    --dark:#0B0B12;
+    --dark-line:#22222E;
+    --amber:#F59E0B;
+    --slate:#64748B;
+    --white:#FFFFFF;
+    --line:#E2E4F5;
+    --radius:14px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{
+    font-family:'Inter',sans-serif;
+    color:var(--navy);
+    background:var(--bg-page);
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.brand,.btn,.nav-links a{font-family:'Space Grotesk',sans-serif;}
+  a{text-decoration:none;color:inherit;}
+  button{font-family:inherit;cursor:pointer;border:none;}
+  ul{list-style:none;}
+  img{max-width:100%;display:block;}
+
+  /* ---------- NAV (glass black bg) ---------- */
+  .nav{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:16px 6%;
+    background:rgba(11,11,18,.92);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--dark-line);
+    position:sticky;top:0;z-index:50;
+  }
+  .brand{display:flex;align-items:center;gap:9px;font-weight:700;font-size:19px;color:#fff;}
+  .brand-mark{
+    width:32px;height:32px;border-radius:10px;
+    background:linear-gradient(135deg,var(--indigo),#818CF8);
+    display:flex;align-items:center;justify-content:center;color:#fff;font-size:15px;font-weight:700;
+    box-shadow:0 4px 14px -3px rgba(79,70,229,.7);
+  }
+
+  .nav-links{
+    display:flex;align-items:center;gap:4px;
+    background:rgba(255,255,255,.04);
+    border:1px solid rgba(255,255,255,.08);
+    padding:5px;border-radius:999px;
+  }
+  .nav-links a{
+    font-size:14.5px;font-weight:600;color:#CBD1E8;opacity:.85;
+    padding:9px 18px;border-radius:999px;
+    transition:all .18s ease;position:relative;
+  }
+  .nav-links a:hover{opacity:1;color:#fff;background:rgba(255,255,255,.07);}
+  .nav-links a.active{opacity:1;color:#fff;background:var(--indigo);box-shadow:0 4px 14px -4px rgba(79,70,229,.7);}
+
+  .nav-right{display:flex;align-items:center;gap:10px;}
+
+  .profile-pill{
+    display:flex;align-items:center;gap:9px;font-size:14px;font-weight:600;
+    background:rgba(255,255,255,.06);padding:6px 16px 6px 6px;border-radius:999px;color:#fff;
+    border:1px solid rgba(255,255,255,.1);transition:background .15s ease;
+  }
+  .profile-pill:hover{background:rgba(255,255,255,.12);}
+  .profile-pill .avatar{
+    width:30px;height:30px;border-radius:50%;
+    background:linear-gradient(135deg,var(--indigo),#A78BFA);
+    display:flex;align-items:center;justify-content:center;
+    font-size:12.5px;font-weight:700;color:#fff;flex-shrink:0;
+  }
+
+  .nav .btn-outline{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.28);}
+  .nav .btn-outline:hover{border-color:#fff;color:#fff;background:rgba(255,255,255,.06);}
+
+  .burger{display:none;flex-direction:column;gap:5px;background:none;padding:6px;}
+  .burger span{width:22px;height:2px;background:#fff;border-radius:2px;}
+
+  /* ---------- BUTTONS ---------- */
+  .btn{
+    padding:12px 22px;border-radius:10px;font-weight:600;font-size:14.5px;
+    display:inline-flex;align-items:center;gap:8px;transition:transform .15s ease, box-shadow .15s ease, background .15s ease;
+  }
+  .btn-primary{background:var(--indigo);color:#fff;box-shadow:0 6px 18px -6px rgba(79,70,229,.55);}
+  .btn-primary:hover{transform:translateY(-1px);box-shadow:0 10px 22px -6px rgba(79,70,229,.6);}
+  .btn-outline{background:#fff;color:var(--navy);border:1.5px solid var(--line);}
+  .btn-outline:hover{border-color:var(--indigo);color:var(--indigo);}
+  .btn-ghost{background:transparent;color:var(--navy);opacity:.8;}
+  .btn-ghost:hover{opacity:1;}
+  .btn-block{width:100%;justify-content:center;}
+  .btn-lg{padding:15px 26px;font-size:15.5px;}
+  .btn-sm{padding:8px 16px;font-size:13.5px;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center;
+    padding:80px 6% 40px;
+  }
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;letter-spacing:.04em;
+    color:var(--indigo-dark);background:var(--lavender);padding:7px 14px;border-radius:999px;margin-bottom:22px;
+  }
+  .hero h1{
+    font-size:clamp(34px,4.4vw,54px);line-height:1.08;font-weight:700;letter-spacing:-.01em;
+  }
+  .hero h1 .accent{color:var(--indigo);position:relative;}
+  .hero p{margin-top:20px;font-size:17px;line-height:1.65;color:var(--slate);max-width:480px;}
+  .hero-ctas{display:flex;gap:14px;margin-top:32px;flex-wrap:wrap;}
+
+  /* ---------- SIGNATURE ILLUSTRATION ---------- */
+  .campus-art{position:relative;}
+  .campus-art svg{width:100%;height:auto;}
+  .campus-photo-frame{
+    position:relative;border-radius:20px;overflow:hidden;
+    box-shadow:0 30px 60px -20px rgba(30,27,75,.35);
+    border:1px solid var(--line);
+  }
+  .campus-photo{width:100%;height:auto;display:block;aspect-ratio:3/2;object-fit:cover;}
+  .campus-photo-frame::after{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(180deg, rgba(67,56,202,0) 55%, rgba(30,27,75,.45) 100%);
+    pointer-events:none;
+  }
+
+  @media (max-width:900px){
+    .hero{grid-template-columns:1fr;padding-top:44px;}
+    .nav-links{display:none;}
+    .burger{display:flex;}
+    .campus-art{order:-1;}
+  }
+
+  /* ---------- MOBILE MENU ---------- */
+  .mobile-menu{
+    display:none;flex-direction:column;gap:2px;
+    background:var(--dark);padding:10px 6% 18px;border-bottom:1px solid var(--dark-line);
+  }
+  .mobile-menu.open{display:flex;}
+  .mobile-menu a{color:#E5E7EB;font-weight:600;font-size:15px;padding:12px 8px;border-radius:10px;}
+  .mobile-menu a:hover{background:rgba(255,255,255,.06);}
+
+  /* ---------- FEATURES ---------- */
+  .section{padding:80px 6%;}
+  .section-head{max-width:600px;margin:0 auto 48px;text-align:center;}
+  .section-head h2{font-size:clamp(26px,3vw,36px);font-weight:700;letter-spacing:-.01em;}
+  .section-head p{margin-top:12px;color:var(--slate);font-size:15.5px;}
+  .features{background:var(--lavender);border-radius:24px;margin:0 6%;padding:70px 5%;width:auto;}
+  .feature-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px;max-width:1100px;margin:0 auto;}
+  .feature-card{background:#fff;border-radius:16px;padding:26px 22px;border:1px solid var(--line);transition:transform .15s ease, box-shadow .15s ease;}
+  .feature-card:hover{transform:translateY(-3px);box-shadow:0 16px 30px -18px rgba(30,27,75,.35);}
+  .feature-icon{
+    width:42px;height:42px;border-radius:10px;background:var(--indigo);color:#fff;
+    display:flex;align-items:center;justify-content:center;font-size:19px;margin-bottom:16px;
+  }
+  .feature-card h3{font-size:16.5px;margin-bottom:8px;}
+  .feature-card p{font-size:14px;color:var(--slate);line-height:1.55;}
+
+  /* ---------- ABOUT ---------- */
+  .about-wrap{
+    max-width:1000px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center;
+  }
+  .about-card{
+    background:#fff;border:1px solid var(--line);border-radius:20px;padding:32px;
+    box-shadow:0 20px 40px -28px rgba(30,27,75,.3);
+  }
+  .about-card h3{font-size:15px;color:var(--indigo);margin-bottom:10px;letter-spacing:.02em;text-transform:uppercase;}
+  .about-card p{color:var(--slate);font-size:15px;line-height:1.7;}
+  .about-stats{display:flex;gap:26px;margin-top:22px;flex-wrap:wrap;}
+  .about-stats div{text-align:left;}
+  .about-stats b{display:block;font-size:22px;color:var(--navy);font-family:'Space Grotesk',sans-serif;}
+  .about-stats span{font-size:12.5px;color:var(--slate);}
+  @media (max-width:820px){ .about-wrap{grid-template-columns:1fr;} }
+
+  /* ---------- FOOTER (black bg, big) ---------- */
+  .site-footer{
+    background:var(--dark);color:#9CA3AF;padding:64px 6% 0;
+  }
+  .footer-top{
+    display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px;
+    padding-bottom:44px;border-bottom:1px solid var(--dark-line);
+    max-width:1200px;margin:0 auto;
+  }
+  .footer-brand .brand{color:#fff;margin-bottom:14px;}
+  .footer-brand p{font-size:14.5px;line-height:1.7;max-width:300px;color:#9CA3AF;}
+  .footer-social{display:flex;gap:12px;margin-top:20px;}
+  .footer-social a{
+    width:36px;height:36px;border-radius:10px;background:rgba(255,255,255,.06);
+    display:flex;align-items:center;justify-content:center;font-size:15px;color:#fff;transition:background .15s;
+  }
+  .footer-social a:hover{background:var(--indigo);}
+  .footer-col h4{color:#fff;font-size:14px;font-weight:600;letter-spacing:.03em;margin-bottom:18px;text-transform:uppercase;}
+  .footer-col a{display:block;color:#9CA3AF;font-size:14.5px;margin-bottom:13px;cursor:pointer;transition:color .15s;}
+  .footer-col a:hover{color:#fff;}
+  .footer-bottom{
+    max-width:1200px;margin:0 auto;padding:26px 0 30px;
+    display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
+    font-size:13px;color:#6B7280;
+  }
+  .footer-bottom .legal-links{display:flex;gap:22px;}
+  .footer-bottom .legal-links a{color:#6B7280;}
+  .footer-bottom .legal-links a:hover{color:#fff;}
+  @media (max-width:820px){
+    .footer-top{grid-template-columns:1fr 1fr;}
+  }
+  @media (max-width:520px){
+    .footer-top{grid-template-columns:1fr;}
+  }
+
+  .flash-wrap{max-width:900px;margin:16px auto 0;padding:0 6%;}
+  .flash{
+    padding:12px 16px;border-radius:10px;font-size:14px;font-weight:500;margin-bottom:10px;
+  }
+  .flash.error{background:#FEF2F2;color:#B91C1C;}
+  .flash.success{background:#F0FDF4;color:#15803D;}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <a href="{{ url_for('index') }}" class="brand"><span class="brand-mark">C</span>Campus.ai</a>
+
+  <ul class="nav-links">
+    <li><a href="{{ url_for('index') }}" class="active">Home</a></li>
+    <li><a href="{{ url_for('dashboard') }}">Dashboard</a></li>
+    <li><a href="{{ url_for('dashboard') }}#lostfound">Lost &amp; Found</a></li>
+    <li><a href="#about-section">About</a></li>
+  </ul>
+
+  <div class="nav-right">
+    <a href="{{ url_for('profile') }}" class="profile-pill">
+      <span class="avatar">{{ user.full_name.split(' ')[0][0]|upper if user else '?' }}</span>
+      {{ user.full_name.split(' ')[0] if user else 'Profile' }}
+    </a>
+    <a href="{{ url_for('logout') }}" class="btn btn-outline btn-sm">Log out</a>
+    <button class="burger" id="burgerBtn" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="{{ url_for('index') }}">Home</a>
+  <a href="{{ url_for('dashboard') }}">Dashboard</a>
+  <a href="{{ url_for('dashboard') }}#lostfound">Lost &amp; Found</a>
+  <a href="#about-section">About</a>
+  <a href="{{ url_for('profile') }}">Profile</a>
+  <a href="{{ url_for('logout') }}">Log out</a>
+</div>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    <div class="flash-wrap">
+      {% for category, message in messages %}
+        <div class="flash {{ category }}">{{ message }}</div>
+      {% endfor %}
+    </div>
+  {% endif %}
+{% endwith %}
+
+<div class="hero">
+  <div>
+    <div class="eyebrow">● AI Campus Assistant</div>
+    <h1>All Your Campus Answers,<br><span class="accent">One Click</span> Away.</h1>
+    <p>Ask anything about the college, events, faculty, placements, hostel, routes and more — get instant, accurate answers any time of day. Welcome back, {{ user.full_name.split(' ')[0] if user else 'Student' }} 👋</p>
+    <div class="hero-ctas">
+      <a href="{{ url_for('dashboard') }}" class="btn btn-primary btn-lg">Ask AI Assistant</a>
+      <a href="{{ url_for('dashboard') }}#lostfound" class="btn btn-outline btn-lg">Lost &amp; Found</a>
+    </div>
+  </div>
+
+  <div class="campus-art">
+    <div class="campus-photo-frame">
+      <img src="{{ url_for('static', filename='images/campus.jpg') }}" alt="Our campus" class="campus-photo" onerror="this.style.display='none'">
+    </div>
+  </div>
+</div>
+
+<section class="section" id="features-section">
+  <div class="section-head">
+    <h2>Everything your campus, in one assistant</h2>
+    <p>Built for students, faculty and visitors who just want quick, reliable answers.</p>
+  </div>
+  <div class="features">
+    <div class="feature-grid">
+      <div class="feature-card">
+        <div class="feature-icon">💬</div>
+        <h3>Instant Answers</h3>
+        <p>Ask in plain language and get accurate campus information immediately.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🗺️</div>
+        <h3>Campus Navigation</h3>
+        <p>Find labs, hostels, offices and routes without wandering around.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🔍</div>
+        <h3>Lost &amp; Found</h3>
+        <p>Report or search lost items — our matcher suggests likely finds automatically.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🔒</div>
+        <h3>Secure Access</h3>
+        <p>Your account keeps your questions, saved answers and profile private.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="about-section">
+  <div class="section-head">
+    <h2>About Campus.ai</h2>
+    <p>A quick word on what this is and who it's for.</p>
+  </div>
+  <div class="about-wrap">
+    <div class="about-card">
+      <h3>What it is</h3>
+      <p>
+        Campus.ai is a student-first campus companion — one login that gets you an AI
+        assistant for quick answers, a Lost &amp; Found board that automatically matches
+        lost items with found ones, and a full CampusHub dashboard with faculty info,
+        placements, events, notices and a campus map, all in a single place.
+      </p>
+      <div class="about-stats">
+        <div><b>30+</b><span>Labs &amp; Classrooms</span></div>
+        <div><b>20+</b><span>Faculty Members</span></div>
+        <div><b>24/7</b><span>AI Assistant</span></div>
+      </div>
+    </div>
+    <div class="about-card">
+      <h3>Why it exists</h3>
+      <p>
+        Built by students, for students — so nobody has to dig through five different
+        noticeboards, WhatsApp groups and office visits just to find a room, a deadline
+        or a lost ID card. Sign up once, and everything about the college lives behind
+        one clean dashboard.
+      </p>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="brand"><span class="brand-mark">C</span>Campus.ai</div>
+      <p>Your AI Campus Assistant for everything about the college — faculty, hostel, routes, events and placements, answered in one click.</p>
+      <div class="footer-social">
+        <a href="#" aria-label="Website">🌐</a>
+        <a href="#" aria-label="Twitter">🐦</a>
+        <a href="#" aria-label="Instagram">📸</a>
+        <a href="#" aria-label="LinkedIn">💼</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Explore</h4>
+      <a href="{{ url_for('index') }}">Home</a>
+      <a href="{{ url_for('index') }}#features-section">Features</a>
+      <a href="{{ url_for('index') }}#about-section">About</a>
+    </div>
+    <div class="footer-col">
+      <h4>Assistant</h4>
+      <a href="{{ url_for('dashboard') }}">Dashboard</a>
+      <a href="{{ url_for('dashboard') }}#lostfound">Lost &amp; Found</a>
+    </div>
+    <div class="footer-col">
+      <h4>Account</h4>
+      <a href="{{ url_for('profile') }}">Profile</a>
+      <a href="{{ url_for('logout') }}">Log out</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Campus.ai — Your campus, answered.</span>
+    <div class="legal-links">
+      <a href="#">Privacy</a>
+      <a href="#">Terms</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const burgerBtn = document.getElementById('burgerBtn');
+  const mobileMenu = document.getElementById('mobileMenu');
+  if (burgerBtn) {
+    burgerBtn.addEventListener('click', () => mobileMenu.classList.toggle('open'));
+  }
+</script>
+
+</body>
+</html>

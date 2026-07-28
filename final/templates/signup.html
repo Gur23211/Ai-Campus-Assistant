@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>AI Campus Assistant - Create Account</title>
+
+
+<style>
+
+:root{
+
+  --indigo-deep:#3b2e8a;
+
+  --indigo-mid:#4b3aa0;
+
+  --indigo-light:#6a52c9;
+
+  --accent:#5b46d6;
+
+  --bg:#f7f7fb;
+
+  --text-dark:#2c2140;
+
+  --text-muted:#8a86a3;
+
+  --border:#e6e4f0;
+
+}
+
+
+*{
+
+  box-sizing:border-box;
+
+  margin:0;
+
+  padding:0;
+
+}
+
+
+body{
+
+  font-family:'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+
+  background:var(--bg);
+
+  display:flex;
+
+  align-items:center;
+
+  justify-content:center;
+
+  min-height:100vh;
+
+  padding:20px;
+
+}
+
+
+.card{
+
+  display:flex;
+
+  width:100%;
+
+  max-width:900px;
+
+  min-height:600px;
+
+  background:#fff;
+
+  border-radius:20px;
+
+  overflow:hidden;
+
+  box-shadow:0 20px 60px rgba(60,40,140,0.15);
+
+}
+
+
+.left{
+
+  background:linear-gradient(
+
+    160deg,
+
+    var(--indigo-deep),
+
+    var(--indigo-mid) 60%,
+
+    var(--indigo-light)
+
+  );
+
+  color:#fff;
+
+  width:42%;
+
+  padding:40px 36px;
+
+  position:relative;
+
+  display:flex;
+
+  flex-direction:column;
+
+}
+
+
+.brand{
+
+  display:flex;
+
+  align-items:center;
+
+  gap:10px;
+
+  font-weight:600;
+
+  font-size:15px;
+
+  margin-bottom:50px;
+
+}
+
+
+.brand .icon{
+
+  width:34px;
+
+  height:34px;
+
+  background:rgba(255,255,255,0.15);
+
+  border-radius:10px;
+
+  display:flex;
+
+  align-items:center;
+
+  justify-content:center;
+
+  font-size:16px;
+
+}
+
+
+.headline{
+
+  font-size:32px;
+
+  font-weight:700;
+
+  line-height:1.2;
+
+  margin-bottom:16px;
+
+}
+
+
+.subtext{
+
+  font-size:14px;
+
+  color:rgba(255,255,255,0.75);
+
+  line-height:1.5;
+
+  max-width:230px;
+
+}
+
+
+.illustration{
+
+  margin-top:auto;
+
+  display:flex;
+
+  justify-content:center;
+
+  align-items:flex-end;
+
+}
+
+
+.student-img{
+
+  width:400px;
+
+  height:auto;
+
+  display:block;
+
+}
+
+
+.dots{
+
+  position:absolute;
+
+  right:20px;
+
+  bottom:30px;
+
+  width:70px;
+
+  height:70px;
+
+  opacity:0.15;
+
+  background-image:
+
+  radial-gradient(
+
+    circle,
+
+    #fff 1.5px,
+
+    transparent 1.5px
+
+  );
+
+  background-size:8px 8px;
+
+}
+
+
+.right{
+
+  flex:1;
+
+  padding:40px 48px;
+
+  display:flex;
+
+  flex-direction:column;
+
+  justify-content:center;
+
+}
+
+
+.field{
+
+  margin-bottom:16px;
+
+}
+
+
+label{
+
+  display:block;
+
+  font-size:13px;
+
+  font-weight:600;
+
+  color:var(--text-dark);
+
+  margin-bottom:6px;
+
+}
+
+
+.input-wrap{
+
+  position:relative;
+
+}
+
+
+.input-wrap svg.icon-input{
+
+  position:absolute;
+
+  left:14px;
+
+  top:50%;
+
+  transform:translateY(-50%);
+
+  width:16px;
+
+  height:16px;
+
+  stroke:var(--text-muted);
+
+}
+
+
+.input-wrap input{
+
+  width:100%;
+
+  padding:12px 14px 12px 40px;
+
+  border:1px solid var(--border);
+
+  border-radius:10px;
+
+  font-size:14px;
+
+  color:var(--text-dark);
+
+  background:#fbfbfd;
+
+  outline:none;
+
+  transition:border-color .15s, box-shadow .15s;
+
+}
+
+
+.input-wrap input:focus{
+
+  border-color:var(--accent);
+
+  box-shadow:0 0 0 3px rgba(91,70,214,0.12);
+
+  background:#fff;
+
+}
+
+
+.input-wrap input::placeholder{
+
+  color:#b9b6cc;
+
+}
+
+
+.toggle-eye{
+
+  position:absolute;
+
+  right:14px;
+
+  top:50%;
+
+  transform:translateY(-50%);
+
+  cursor:pointer;
+
+  width:18px;
+
+  height:18px;
+
+  stroke:var(--text-muted);
+
+  background:none;
+
+  border:none;
+
+  padding:0;
+
+}
+
+
+.terms-row{
+
+  display:flex;
+
+  align-items:flex-start;
+
+  gap:8px;
+
+  margin:14px 0 20px;
+
+  font-size:13px;
+
+  color:var(--text-muted);
+
+}
+
+
+.terms-row input[type="checkbox"]{
+
+  margin-top:2px;
+
+  width:16px;
+
+  height:16px;
+
+  accent-color:var(--accent);
+
+  cursor:pointer;
+
+}
+
+
+.terms-row a{
+
+  color:var(--accent);
+
+  text-decoration:none;
+
+  font-weight:600;
+
+}
+
+
+.terms-row a:hover{
+
+  text-decoration:underline;
+
+}
+
+
+.create-btn{
+
+  width:100%;
+
+  padding:14px;
+
+  border:none;
+
+  border-radius:10px;
+
+  background:linear-gradient(
+
+    90deg,
+
+    var(--indigo-mid),
+
+    var(--accent)
+
+  );
+
+  color:#fff;
+
+  font-size:15px;
+
+  font-weight:600;
+
+  cursor:pointer;
+
+  transition:opacity .15s, transform .15s;
+
+}
+
+
+.create-btn:hover{
+
+  opacity:0.92;
+
+  transform:translateY(-1px);
+
+}
+
+
+.create-btn:active{
+
+  transform:translateY(0);
+
+}
+
+
+.login-row{
+
+  text-align:center;
+
+  margin-top:18px;
+
+  font-size:13px;
+
+  color:var(--text-muted);
+
+}
+
+
+.login-row a{
+
+  color:var(--accent);
+
+  text-decoration:none;
+
+  font-weight:600;
+
+}
+
+
+.login-row a:hover{
+
+  text-decoration:underline;
+
+}
+
+
+.message{
+
+  padding:10px;
+
+  margin-bottom:15px;
+
+  border-radius:8px;
+
+  font-size:13px;
+
+  text-align:center;
+
+}
+
+
+.error{
+
+  background:#ffe5e5;
+
+  color:#c62828;
+
+}
+
+
+.success{
+
+  background:#e5f8e9;
+
+  color:#26733b;
+
+}
+
+
+@media(max-width:720px){
+
+  .card{
+
+    flex-direction:column;
+
+    max-width:420px;
+
+  }
+
+
+  .left{
+
+    width:100%;
+
+    padding:30px;
+
+  }
+
+
+  .illustration{
+
+    display:none;
+
+  }
+
+
+  .right{
+
+    padding:30px 26px;
+
+  }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="card">
+
+
+  <div class="left">
+
+
+    <div class="brand">
+
+      <span class="icon">🎓</span>
+
+      <span>AI Campus Assistant</span>
+
+    </div>
+
+
+    <div class="headline">
+
+      Create your account
+
+    </div>
+
+
+    <div class="subtext">
+
+      Join thousands of students getting help every day.
+
+    </div>
+
+
+    <div class="illustration">
+
+      <img
+
+        src=static/images/456.png
+
+        alt="Student illustration"
+
+        class="student-img"
+
+      >
+
+    </div>
+
+
+    <div class="dots"></div>
+
+
+  </div>
+
+
+  <div class="right">
+
+
+    <form
+
+      action="/signup"
+
+      method="POST"
+
+    >
+
+
+      {% with messages = get_flashed_messages(
+
+        with_categories=true
+
+      ) %}
+
+
+        {% if messages %}
+
+
+          {% for category, message in messages %}
+
+
+            <div class="message {{ category }}">
+
+              {{ message }}
+
+            </div>
+
+
+          {% endfor %}
+
+
+        {% endif %}
+
+
+      {% endwith %}
+
+
+      <div class="field">
+
+
+        <label for="fullName">
+
+          Full Name
+
+        </label>
+
+
+        <div class="input-wrap">
+
+
+          <input
+
+            type="text"
+
+            id="fullName"
+
+            name="fullName"
+
+            placeholder="Enter your full name"
+
+            required
+
+          >
+
+
+        </div>
+
+
+      </div>
+
+
+      <div class="field">
+
+
+        <label for="email">
+
+          Email Address
+
+        </label>
+
+
+        <div class="input-wrap">
+
+
+          <input
+
+            type="email"
+
+            id="email"
+
+            name="email"
+
+            placeholder="Enter your email"
+
+            required
+
+          >
+
+
+        </div>
+
+
+      </div>
+
+
+      <div class="field">
+
+
+        <label for="studentId">
+
+          Student ID
+
+        </label>
+
+
+        <div class="input-wrap">
+
+
+          <input
+
+            type="text"
+
+            id="studentId"
+
+            name="studentId"
+
+            placeholder="Enter your student ID"
+
+            required
+
+          >
+
+
+        </div>
+
+
+      </div>
+
+
+      <div class="field">
+
+
+        <label for="password">
+
+          Password
+
+        </label>
+
+
+        <div class="input-wrap">
+
+
+          <input
+
+            type="password"
+
+            id="password"
+
+            name="password"
+
+            placeholder="Create a password"
+
+            required
+
+          >
+
+
+          <button
+
+            type="button"
+
+            class="toggle-eye"
+
+            onclick="togglePassword('password')"
+
+          >
+
+            👁
+
+          </button>
+
+
+        </div>
+
+
+      </div>
+
+
+      <div class="field">
+
+
+        <label for="confirmPassword">
+
+          Confirm Password
+
+        </label>
+
+
+        <div class="input-wrap">
+
+
+          <input
+
+            type="password"
+
+            id="confirmPassword"
+
+            name="confirmPassword"
+
+            placeholder="Confirm your password"
+
+            required
+
+          >
+
+
+          <button
+
+            type="button"
+
+            class="toggle-eye"
+
+            onclick="togglePassword('confirmPassword')"
+
+          >
+
+            👁
+
+          </button>
+
+
+        </div>
+
+
+      </div>
+
+
+      <div class="terms-row">
+
+
+        <input
+
+          type="checkbox"
+
+          id="terms"
+
+          name="terms"
+
+          required
+
+        >
+
+
+        <label
+
+          for="terms"
+
+          style="display:inline;font-weight:400;margin:0;"
+
+        >
+
+          I agree to the
+
+          <a href="#">
+
+            Terms & Conditions
+
+          </a>
+
+          and
+
+          <a href="#">
+
+            Privacy Policy
+
+          </a>
+
+
+        </label>
+
+
+      </div>
+
+
+      <button
+
+        type="submit"
+
+        class="create-btn"
+
+      >
+
+        Create Account
+
+      </button>
+
+
+      <div class="login-row">
+
+
+        Already have an account?
+
+
+        <a href="/login">
+
+          Login here
+
+        </a>
+
+
+      </div>
+
+
+    </form>
+
+
+  </div>
+
+
+</div>
+
+
+<script>
+
+function togglePassword(id){
+
+  const input = document.getElementById(id);
+
+
+  if(input.type === "password"){
+
+    input.type = "text";
+
+  }
+
+  else{
+
+    input.type = "password";
+
+  }
+
+}
+
+</script>
+
+
+</body>
+
+</html>

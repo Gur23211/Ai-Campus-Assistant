@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Profile — Campus.ai</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --indigo:#4F46E5;
+    --indigo-dark:#3730A3;
+    --navy:#1E1B4B;
+    --lavender:#EEF2FF;
+    --bg-page:#F3F4F8;
+    --dark:#0B0B12;
+    --dark-line:#22222E;
+    --slate:#64748B;
+    --line:#E2E4F5;
+    --green:#16A34A;
+    --red:#DC2626;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'Inter',sans-serif;color:var(--navy);background:var(--bg-page);-webkit-font-smoothing:antialiased;}
+  h1,h2,.brand{font-family:'Space Grotesk',sans-serif;}
+  a{text-decoration:none;color:inherit;}
+  button{font-family:inherit;cursor:pointer;border:none;}
+
+  .nav{
+    display:flex;align-items:center;justify-content:space-between;padding:16px 6%;
+    background:var(--dark);border-bottom:1px solid var(--dark-line);position:sticky;top:0;z-index:50;
+  }
+  .brand{display:flex;align-items:center;gap:9px;font-weight:700;font-size:19px;color:#fff;}
+  .brand-mark{width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,var(--indigo),#818CF8);display:flex;align-items:center;justify-content:center;color:#fff;font-size:15px;font-weight:700;}
+  .nav-right{display:flex;gap:10px;}
+  .btn{padding:10px 18px;border-radius:10px;font-weight:600;font-size:14px;display:inline-flex;align-items:center;gap:8px;transition:.15s;}
+  .btn-outline{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.28);}
+  .btn-outline:hover{border-color:#fff;background:rgba(255,255,255,.06);}
+  .btn-primary{background:var(--indigo);color:#fff;box-shadow:0 6px 18px -6px rgba(79,70,229,.55);}
+  .btn-primary:hover{transform:translateY(-1px);}
+  .btn-ghost{background:var(--lavender);color:var(--indigo-dark);}
+  .btn-ghost:hover{background:#E0E4FF;}
+
+  .wrap{max-width:760px;margin:48px auto 80px;padding:0 6%;}
+
+  .profile-header{
+    display:flex;align-items:center;gap:20px;background:#fff;border:1px solid var(--line);
+    border-radius:20px;padding:30px;margin-bottom:24px;box-shadow:0 20px 40px -30px rgba(30,27,75,.3);
+  }
+  .avatar-lg{
+    width:74px;height:74px;border-radius:50%;flex-shrink:0;
+    background:linear-gradient(135deg,var(--indigo),#A78BFA);
+    display:flex;align-items:center;justify-content:center;color:#fff;font-size:26px;font-weight:700;
+  }
+  .profile-header h1{font-size:22px;margin-bottom:4px;}
+  .profile-header p{color:var(--slate);font-size:14.5px;}
+
+  .card{
+    background:#fff;border:1px solid var(--line);border-radius:20px;padding:30px;
+    box-shadow:0 20px 40px -30px rgba(30,27,75,.3);
+  }
+  .card-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px;}
+  .card-head h2{font-size:17px;}
+
+  .field{margin-bottom:18px;}
+  .field label{display:block;font-size:13px;font-weight:600;color:var(--slate);margin-bottom:7px;}
+  .field .value{
+    padding:12px 14px;border-radius:10px;background:var(--bg-page);font-size:15px;font-weight:500;
+    border:1px solid var(--line);
+  }
+  .field input{
+    width:100%;padding:12px 14px;border-radius:10px;border:1.5px solid var(--line);font-size:15px;
+    font-family:inherit;color:var(--navy);transition:border-color .15s;
+  }
+  .field input:focus{outline:none;border-color:var(--indigo);}
+  .field .hint{font-size:12.5px;color:var(--slate);margin-top:6px;}
+
+  .pw-row{display:flex;align-items:center;gap:10px;}
+  .pw-row .value{flex:1;letter-spacing:3px;}
+  .pw-toggle{
+    background:var(--lavender);color:var(--indigo-dark);font-weight:600;font-size:12.5px;
+    padding:10px 14px;border-radius:9px;white-space:nowrap;
+  }
+  .pw-toggle:hover{background:#E0E4FF;}
+
+  .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  @media (max-width:600px){ .grid-2{grid-template-columns:1fr;} }
+
+  .divider{border:none;border-top:1px solid var(--line);margin:26px 0;}
+
+  .actions{display:flex;gap:12px;margin-top:6px;flex-wrap:wrap;}
+
+  .flash-wrap{max-width:760px;margin:16px auto 0;padding:0 6%;}
+  .flash{padding:12px 16px;border-radius:10px;font-size:14px;font-weight:500;margin-bottom:10px;}
+  .flash.error{background:#FEF2F2;color:#B91C1C;}
+  .flash.success{background:#F0FDF4;color:#15803D;}
+
+  #editForm{display:none;}
+  #editForm.open{display:block;}
+  #viewMode.hidden{display:none;}
+
+  .section-note{font-size:12.5px;color:var(--slate);margin-top:-8px;margin-bottom:18px;}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <a href="{{ url_for('index') }}" class="brand"><span class="brand-mark">C</span>Campus.ai</a>
+  <div class="nav-right">
+    <a href="{{ url_for('index') }}" class="btn btn-outline">Home</a>
+    <a href="{{ url_for('logout') }}" class="btn btn-outline">Log out</a>
+  </div>
+</nav>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    <div class="flash-wrap">
+      {% for category, message in messages %}
+        <div class="flash {{ category }}">{{ message }}</div>
+      {% endfor %}
+    </div>
+  {% endif %}
+{% endwith %}
+
+<div class="wrap">
+
+  <div class="profile-header">
+    <div class="avatar-lg">{{ initials }}</div>
+    <div>
+      <h1>{{ user.full_name }}</h1>
+      <p>{{ user.email }} &nbsp;•&nbsp; Student ID: {{ user.student_id }}</p>
+    </div>
+  </div>
+
+  <!-- ---------- VIEW MODE ---------- -->
+  <div class="card" id="viewMode">
+    <div class="card-head">
+      <h2>Personal Information</h2>
+      <button class="btn btn-primary" id="editBtn">✏️ Edit Profile</button>
+    </div>
+
+    <div class="field">
+      <label>Full Name</label>
+      <div class="value">{{ user.full_name }}</div>
+    </div>
+    <div class="grid-2">
+      <div class="field">
+        <label>Email</label>
+        <div class="value">{{ user.email }}</div>
+      </div>
+      <div class="field">
+        <label>Student ID</label>
+        <div class="value">{{ user.student_id }}</div>
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <div class="field">
+      <label>Password</label>
+      <div class="pw-row">
+        <div class="value" id="pwDisplay">••••••••••</div>
+        <button class="pw-toggle" id="pwToggleBtn" type="button">Show</button>
+      </div>
+      <div class="hint">For your security, the real password is never sent to this page — click "Edit Profile" to set a new one.</div>
+    </div>
+  </div>
+
+  <!-- ---------- EDIT MODE ---------- -->
+  <form class="card" id="editForm" method="POST" action="{{ url_for('profile_edit') }}">
+    <div class="card-head">
+      <h2>Edit Profile</h2>
+      <button class="btn btn-ghost" id="cancelBtn" type="button">Cancel</button>
+    </div>
+
+    <div class="field">
+      <label for="fullName">Full Name</label>
+      <input type="text" id="fullName" name="fullName" value="{{ user.full_name }}" required>
+    </div>
+    <div class="grid-2">
+      <div class="field">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" value="{{ user.email }}" required>
+      </div>
+      <div class="field">
+        <label for="studentId">Student ID</label>
+        <input type="text" id="studentId" name="studentId" value="{{ user.student_id }}" required>
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <h2 style="font-size:15px;margin-bottom:4px;">Change Password</h2>
+    <p class="section-note">Leave these blank if you don't want to change your password.</p>
+
+    <div class="field">
+      <label for="currentPassword">Current Password</label>
+      <input type="password" id="currentPassword" name="currentPassword" placeholder="Required only if changing password" autocomplete="current-password">
+    </div>
+    <div class="grid-2">
+      <div class="field">
+        <label for="newPassword">New Password</label>
+        <input type="password" id="newPassword" name="newPassword" placeholder="At least 6 characters" autocomplete="new-password">
+      </div>
+      <div class="field">
+        <label for="confirmNewPassword">Confirm New Password</label>
+        <input type="password" id="confirmNewPassword" name="confirmNewPassword" placeholder="Re-enter new password" autocomplete="new-password">
+      </div>
+    </div>
+
+    <div class="actions">
+      <button type="submit" class="btn btn-primary">💾 Save Changes</button>
+      <button type="button" class="btn btn-outline" style="color:var(--navy);border-color:var(--line);" id="cancelBtn2">Cancel</button>
+    </div>
+  </form>
+
+</div>
+
+<script>
+  const viewMode = document.getElementById('viewMode');
+  const editForm = document.getElementById('editForm');
+  const editBtn = document.getElementById('editBtn');
+  const cancelBtn = document.getElementById('cancelBtn');
+  const cancelBtn2 = document.getElementById('cancelBtn2');
+
+  function openEdit(){
+    viewMode.classList.add('hidden');
+    editForm.classList.add('open');
+  }
+  function closeEdit(){
+    viewMode.classList.remove('hidden');
+    editForm.classList.remove('open');
+  }
+
+  editBtn.addEventListener('click', openEdit);
+  cancelBtn.addEventListener('click', closeEdit);
+  cancelBtn2.addEventListener('click', closeEdit);
+
+  // If we just landed here after a failed edit attempt, jump back into
+  // edit mode automatically instead of losing the user's place.
+  {% set _flashes = get_flashed_messages(with_categories=true) %}
+  {% for _cat, _msg in _flashes %}
+    {% if _cat == 'error' %}
+  openEdit();
+    {% endif %}
+  {% endfor %}
+
+  // Password show/hide is intentionally NOT a real reveal — the actual
+  // password hash is never sent to the browser. This just demonstrates
+  // the masked field; use "Edit Profile" to set a real new password.
+  const pwToggleBtn = document.getElementById('pwToggleBtn');
+  const pwDisplay = document.getElementById('pwDisplay');
+  let shown = false;
+  pwToggleBtn.addEventListener('click', () => {
+    shown = !shown;
+    pwDisplay.textContent = shown ? 'Hidden for security' : '••••••••••';
+    pwToggleBtn.textContent = shown ? 'Hide' : 'Show';
+  });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>AI Campus Assistant - Login</title>
+
+
+<style>
+
+*{
+
+    margin:0;
+
+    padding:0;
+
+    box-sizing:border-box;
+
+    font-family:Arial,sans-serif;
+
+}
+
+
+body{
+
+    width:100%;
+
+    height:100vh;
+
+    overflow:hidden;
+
+}
+
+
+.container{
+
+    display:flex;
+
+    width:100%;
+
+    height:100vh;
+
+}
+
+
+.hero-section{
+
+    width:50%;
+
+    height:100vh;
+
+    position:relative;
+
+
+    background-image:
+
+    linear-gradient(
+
+        to bottom,
+
+        rgba(100,120,180,0.1),
+
+        rgba(0,0,0,0.5)
+
+    ),
+
+    url("/static/images/123.jpeg");
+
+
+    background-size:cover;
+
+    background-position:center;
+
+    background-repeat:no-repeat;
+
+    padding:45px;
+
+    color:white;
+
+}
+
+
+.hero-content{
+
+    position:relative;
+
+    z-index:2;
+
+}
+
+
+.logo{
+
+    width:85px;
+
+    height:85px;
+
+    border-radius:50%;
+
+    background:#2939a5;
+
+    border:4px solid white;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    margin-bottom:35px;
+
+}
+
+
+.logo svg{
+
+    width:52px;
+
+    height:52px;
+
+    fill:white;
+
+}
+
+
+.hero-title{
+
+    font-size:42px;
+
+    font-weight:bold;
+
+    margin-bottom:12px;
+
+    text-shadow:2px 2px 8px rgba(0,0,0,0.4);
+
+}
+
+
+.hero-subtitle{
+
+    font-size:20px;
+
+    text-shadow:1px 1px 5px rgba(0,0,0,0.4);
+
+}
+
+
+.hero-footer{
+
+    position:absolute;
+
+    bottom:45px;
+
+    left:45px;
+
+    font-size:20px;
+
+}
+
+
+.heart{
+
+    color:red;
+
+    font-size:25px;
+
+}
+
+
+.login-section{
+
+    width:50%;
+
+    height:100vh;
+
+    background:#e9eaed;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+}
+
+
+.login-box{
+
+    width:75%;
+
+    max-width:570px;
+
+    background:white;
+
+    padding:40px;
+
+    border-radius:22px;
+
+    box-shadow:
+
+    0 15px 40px rgba(0,0,0,0.12);
+
+}
+
+
+.welcome-title{
+
+    font-size:32px;
+
+    color:#1f2937;
+
+    margin-bottom:10px;
+
+}
+
+
+.welcome-subtitle{
+
+    color:#6b7280;
+
+    font-size:16px;
+
+    margin-bottom:32px;
+
+}
+
+
+.form-group{
+
+    margin-bottom:22px;
+
+}
+
+
+.form-label{
+
+    display:block;
+
+    font-size:16px;
+
+    font-weight:bold;
+
+    color:#243b5a;
+
+    margin-bottom:9px;
+
+}
+
+
+.password-label{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+}
+
+
+.forgot-password{
+
+    color:#6366f1;
+
+    text-decoration:none;
+
+    font-size:14px;
+
+}
+
+
+.form-input{
+
+    width:100%;
+
+    height:55px;
+
+    padding:0 18px;
+
+    border:1px solid #e1e4eb;
+
+    border-radius:12px;
+
+    font-size:16px;
+
+    outline:none;
+
+    transition:0.3s;
+
+}
+
+
+.form-input:focus{
+
+    border-color:#6366f1;
+
+    box-shadow:
+
+    0 0 0 3px rgba(99,102,241,0.15);
+
+}
+
+
+.login-btn{
+
+    width:100%;
+
+    height:55px;
+
+    border:none;
+
+    border-radius:12px;
+
+    background:
+
+    linear-gradient(
+
+        135deg,
+
+        #6366f1,
+
+        #8b5cf6
+
+    );
+
+    color:white;
+
+    font-size:17px;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+    margin-top:10px;
+
+    transition:0.3s;
+
+}
+
+
+.login-btn:hover{
+
+    transform:translateY(-2px);
+
+    box-shadow:
+
+    0 8px 20px rgba(99,102,241,0.35);
+
+}
+
+
+.divider{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:15px;
+
+    margin:28px 0;
+
+    color:#9ca3af;
+
+}
+
+
+.divider::before,
+
+.divider::after{
+
+    content:"";
+
+    flex:1;
+
+    height:1px;
+
+    background:#e5e7eb;
+
+}
+
+
+.social-buttons{
+
+    display:flex;
+
+    gap:15px;
+
+}
+
+
+.social-btn{
+
+    flex:1;
+
+    height:50px;
+
+    border:1px solid #e5e7eb;
+
+    border-radius:12px;
+
+    background:white;
+
+    cursor:pointer;
+
+    font-size:15px;
+
+    transition:0.3s;
+
+}
+
+
+.social-btn:hover{
+
+    background:#f3f4f6;
+
+}
+
+
+.register-link{
+
+    text-align:center;
+
+    margin-top:25px;
+
+    color:#6b7280;
+
+}
+
+
+.register-link a{
+
+    color:#6366f1;
+
+    font-weight:bold;
+
+    text-decoration:none;
+
+}
+
+
+.message{
+
+    padding:12px;
+
+    margin-bottom:20px;
+
+    border-radius:8px;
+
+    font-size:14px;
+
+    text-align:center;
+
+}
+
+
+.error{
+
+    background:#ffe5e5;
+
+    color:#c62828;
+
+}
+
+
+.success{
+
+    background:#e5f8e9;
+
+    color:#26733b;
+
+}
+
+
+@media(max-width:900px){
+
+    body{
+
+        overflow-y:auto;
+
+    }
+
+
+    .container{
+
+        flex-direction:column;
+
+        height:auto;
+
+    }
+
+
+    .hero-section{
+
+        width:100%;
+
+        height:45vh;
+
+        min-height:350px;
+
+    }
+
+
+    .login-section{
+
+        width:100%;
+
+        min-height:55vh;
+
+        height:auto;
+
+        padding:40px 20px;
+
+    }
+
+
+    .login-box{
+
+        width:100%;
+
+        max-width:600px;
+
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="container">
+
+
+    <div class="hero-section">
+
+
+        <div class="hero-content">
+
+
+            <div class="logo">
+
+
+                <svg viewBox="0 0 24 24">
+
+
+                    <path d="M12 3L1 9l4 2.18v6L12 21l7-3.82v-6l2-1.09V17h2V9L12 3zm6.82 6L12 12.72 5.18 9 12 5.28 18.82 9zM17 15.99l-5 2.73-5-2.73v-3.72L12 15l5-2.73v3.72z"/>
+
+                </svg>
+
+
+            </div>
+
+
+            <h1 class="hero-title">
+
+                AI Campus Assistant
+
+            </h1>
+
+
+            <p class="hero-subtitle">
+
+                Your smart companion for college life.
+
+            </p>
+
+
+        </div>
+
+
+        <div class="hero-footer">
+
+            I
+
+            <span class="heart">
+
+                ❤
+
+            </span>
+
+            GNDEC
+
+        </div>
+
+
+    </div>
+
+
+    <div class="login-section">
+
+
+        <div class="login-box">
+
+
+            <h2 class="welcome-title">
+
+                Welcome Back
+
+            </h2>
+
+
+            <p class="welcome-subtitle">
+
+                Login to continue to your account
+
+            </p>
+
+
+            {% with messages = get_flashed_messages(
+
+                with_categories=true
+
+            ) %}
+
+
+                {% if messages %}
+
+
+                    {% for category, message in messages %}
+
+
+                        <div class="message {{ category }}">
+
+                            {{ message }}
+
+                        </div>
+
+
+                    {% endfor %}
+
+
+                {% endif %}
+
+
+            {% endwith %}
+
+
+            <form
+
+                action="/login"
+
+                method="POST"
+
+            >
+
+
+                <div class="form-group">
+
+
+                    <label class="form-label">
+
+                        Email Address
+
+                    </label>
+
+
+                    <input
+
+                        type="email"
+
+                        name="email"
+
+                        class="form-input"
+
+                        placeholder="Enter your email"
+
+                        required
+
+                    >
+
+
+                </div>
+
+
+                <div class="form-group">
+
+
+                    <div class="password-label">
+
+
+                        <label class="form-label">
+
+                            Password
+
+                        </label>
+
+
+                        <a
+
+                            href="#"
+
+                            class="forgot-password"
+
+                        >
+
+                            Forgot Password?
+
+                        </a>
+
+
+                    </div>
+
+
+                    <input
+
+                        type="password"
+
+                        name="password"
+
+                        class="form-input"
+
+                        placeholder="Enter your password"
+
+                        required
+
+                    >
+
+
+                </div>
+
+
+                <button
+
+                    type="submit"
+
+                    class="login-btn"
+
+                >
+
+                    Login
+
+                </button>
+
+
+            </form>
+
+
+            <div class="divider">
+
+                or continue with
+
+            </div>
+
+
+            <div class="social-buttons">
+
+
+                <button
+
+                    class="social-btn"
+
+                    type="button"
+
+                >
+
+                    🌐 Google
+
+                </button>
+
+
+                <button
+
+                    class="social-btn"
+
+                    type="button"
+
+                >
+
+                    🪟 Microsoft
+
+                </button>
+
+
+            </div>
+
+
+            <p class="register-link">
+
+
+                Don't have an account?
+
+
+                <a href="/signup">
+
+                    Register here
+
+                </a>
+
+
+            </p>
+
+
+        </div>
+
+
+    </div>
+
+
+</div>
+
+
+</body>
+
+</html>

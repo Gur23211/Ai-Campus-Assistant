@@ -1,0 +1,50 @@
+[
+  {
+    "id": 1,
+    "type": "lost",
+    "icon": "👛",
+    "name": "Black Wallet",
+    "place": "Lost near Canteen",
+    "date": "10 May 2026"
+  },
+  {
+    "id": 2,
+    "type": "lost",
+    "icon": "💧",
+    "name": "Blue Water Bottle",
+    "place": "Lost near Sports Complex",
+    "date": "8 May 2026"
+  },
+  {
+    "id": 3,
+    "type": "lost",
+    "icon": "🪪",
+    "name": "ID Card",
+    "place": "Lost in Library",
+    "date": "5 May 2026"
+  },
+  {
+    "id": 4,
+    "type": "found",
+    "icon": "🔑",
+    "name": "Set of Keys",
+    "place": "Found near Main Gate",
+    "date": "12 May 2026"
+  },
+  {
+    "id": 5,
+    "type": "found",
+    "icon": "☂️",
+    "name": "Grey Umbrella",
+    "place": "Found in Cafeteria",
+    "date": "9 May 2026"
+  },
+  {
+    "id": 6,
+    "type": "found",
+    "icon": "📓",
+    "name": "Notebook",
+    "place": "Found in Lecture Hall 3",
+    "date": "6 May 2026"
+  }
+]

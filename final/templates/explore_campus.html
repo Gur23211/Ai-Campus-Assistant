@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Campus.ai — Explore Campus</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'Inter',sans-serif;background:#F3F4F8;color:#1E1B4B;}
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:20px 6%;background:#0B0B12;}
+  .brand{color:#fff;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:19px;text-decoration:none;}
+  .brand-mark{display:inline-flex;width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,#4F46E5,#818CF8);color:#fff;align-items:center;justify-content:center;margin-right:8px;font-weight:700;}
+  .nav a{color:#E5E7EB;text-decoration:none;font-size:14.5px;font-weight:600;margin-left:20px;}
+  .wrap{max-width:760px;margin:70px auto;padding:0 20px;text-align:center;}
+  h1{font-family:'Space Grotesk',sans-serif;font-size:32px;margin-bottom:14px;}
+  p{color:#64748B;font-size:16px;line-height:1.6;}
+</style>
+</head>
+<body>
+<nav class="nav">
+  <a class="brand" href="{{ url_for('index') }}"><span class="brand-mark">C</span>Campus.ai</a>
+  <div>
+    <a href="{{ url_for('index') }}">Home</a>
+    <a href="{{ url_for('dashboard') }}">Dashboard</a>
+    <a href="{{ url_for('profile') }}">Profile</a>
+    <a href="{{ url_for('logout') }}">Log out</a>
+  </div>
+</nav>
+<div class="wrap">
+  <h1>Explore the Campus, {{ user.full_name.split(' ')[0] if user else 'Student' }}</h1>
+  <p>For the full interactive campus map, head to your <a href="{{ url_for('dashboard') }}#map" style="color:#4F46E5;">Dashboard → Explore Campus</a> view.</p>
+</div>
+</body>
+</html>
